@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIRÉ | Luxury Fashion</title>
+    <meta name="description"
+        content="Discover premium luxury fashion, exclusive collections, and cutting-edge style at NOIRÉ.">
+
+    <!-- Google Fonts: Inter for UI, Playfair Display for Headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header class="global-header" id="globalHeader">
+        <div class="header-container">
+            <nav class="header-nav left-nav">
+                <a href="/shop" class="nav-link" data-link>Women</a>
+                <a href="/collection" class="nav-link" data-link>Editorial</a>
+            </nav>
+
+            <a href="/" class="header-logo" data-link>NOIRÉ</a>
+
+            <nav class="header-nav right-nav">
+                <a href="/search" class="nav-icon" data-link aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </a>
+                <a href="/profile" class="nav-icon" data-link aria-label="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="/cart" class="nav-icon cart-icon" data-link aria-label="Cart">
+                    <span class="cart-count">0</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- App Container for SPA content -->
+    <main id="app-content" class="page-transition"></main>
+
+    <!-- Global Footer -->
+    <footer class="global-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <h2 class="footer-logo">NOIRÉ</h2>
+                    <p class="footer-desc">Redefining modern luxury through minimal aesthetics and unparalleled
+                        craftsmanship.</p>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="/shop" data-link>New Arrivals</a></li>
+                        <li><a href="/shop" data-link>Women</a></li>
+                        <li><a href="/shop" data-link>Essentials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Discover</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about" data-link>About Us</a></li>
+                        <li><a href="/collection" data-link>Collections</a></li>
+                        <li><a href="/blog" data-link>Journal</a></li>
+                        <li><a href="/contact" data-link>Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" style="flex: 2;">
+                    <h3 class="footer-heading">Newsletter</h3>
+                    <p class="footer-text">Subscribe for exclusive releases and editorial updates.</p>
+                    <form class="newsletter-form"
+                        onsubmit="event.preventDefault(); const t = document.getElementById('toast'); t.innerText = 'Successfully subscribed to NOIRÉ updates.'; t.style.opacity = '1'; t.style.transform = 'translateY(0)'; setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(20px)'; }, 3000);">
+                        <input type="email" placeholder="Email address" required>
+                        <button type="submit" class="submit-btn"
+                            style="background: none; border: none; cursor: pointer; padding: 0;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M5 12h14m-7-7 7 7-7 7" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> NOIRÉ. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="/terms">Terms</a>
+                    <a href="/privacy">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay container for modals, cart drawer etc. -->
+    <div id="overlays"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        style="position: fixed; bottom: 2rem; right: 2rem; background: var(--color-primary); color: white; padding: 1rem 2rem; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; transform: translateY(20px); z-index: 1000; font-family: var(--font-primary); font-size: 0.875rem; letter-spacing: 0.05em;">
+        Successfully subscribed to NOIRÉ updates.
+    </div>
+
+    <!-- App Initialization -->
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
